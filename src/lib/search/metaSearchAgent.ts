@@ -81,7 +81,13 @@ class MetaSearchAgent implements MetaSearchAgentType {
           ? await questionOutputParser.parse(input)
           : input;
 
-        if (question === 'not_needed') {
+        if (
+          question === 'not_needed' ||
+          question === 'prohibited_investment' ||
+          question === 'prohibited_tax' ||
+          question === 'prohibited_legal' ||
+          question === 'redirect_to_career'
+        ) {
           return { query: '', docs: [] };
         }
 
@@ -206,7 +212,7 @@ class MetaSearchAgent implements MetaSearchAgentType {
           question = question.replace(/<think>.*?<\/think>/g, '');
 
           const res = await searchSearxng(question, {
-            language: 'en',
+            language: 'ja',
             engines: this.config.activeEngines,
           });
 

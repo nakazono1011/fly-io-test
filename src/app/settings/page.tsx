@@ -432,7 +432,7 @@ const Page = () => {
                 </p>
                 <ThemeSwitcher />
               </div>
-              <div className="flex flex-col space-y-1">
+              {/* <div className="flex flex-col space-y-1">
                 <p className="text-black/70 dark:text-white/70 text-sm">
                   Measurement Units
                 </p>
@@ -453,10 +453,10 @@ const Page = () => {
                     },
                   ]}
                 />
-              </div>
+              </div> */}
             </SettingsSection>
 
-            <SettingsSection title="Automatic Search">
+            {/* <SettingsSection title="Automatic Search">
               <div className="flex flex-col space-y-4">
                 <div className="flex items-center justify-between p-3 bg-light-secondary dark:bg-dark-secondary rounded-lg hover:bg-light-200 dark:hover:bg-dark-200 transition-colors">
                   <div className="flex items-center space-x-3">
@@ -542,9 +542,9 @@ const Page = () => {
                   </Switch>
                 </div>
               </div>
-            </SettingsSection>
+            </SettingsSection> */}
 
-            <SettingsSection title="System Instructions">
+            {/* <SettingsSection title="System Instructions">
               <div className="flex flex-col space-y-4">
                 <Textarea
                   value={systemInstructions ?? undefined}
@@ -555,9 +555,9 @@ const Page = () => {
                   onSave={(value) => saveConfig('systemInstructions', value)}
                 />
               </div>
-            </SettingsSection>
+            </SettingsSection> */}
 
-            <SettingsSection title="Model Settings">
+            {/* <SettingsSection title="Model Settings">
               {config.chatModelProviders && (
                 <div className="flex flex-col space-y-4">
                   <div className="flex flex-col space-y-1">
@@ -776,9 +776,9 @@ const Page = () => {
                   )}
                 </div>
               )}
-            </SettingsSection>
+            </SettingsSection> */}
 
-            <SettingsSection title="API Keys">
+            {/* <SettingsSection title="API Keys">
               <div className="flex flex-col space-y-4">
                 <div className="flex flex-col space-y-1">
                   <p className="text-black/70 dark:text-white/70 text-sm">
@@ -932,7 +932,7 @@ const Page = () => {
                   />
                 </div>
               </div>
-            </SettingsSection>
+            </SettingsSection> */}
           </div>
         )
       )}

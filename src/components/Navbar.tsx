@@ -33,7 +33,7 @@ const exportAsMarkdown = (messages: Message[], title: string) => {
     md += `\n---\n`;
     md += `**${msg.role === 'user' ? '🧑 User' : '🤖 Assistant'}**  
 `;
-    md += `*${new Date(msg.createdAt).toLocaleString()}*\n\n`;
+    md += `*${new Date(msg.createdAt || Date.now()).toLocaleString()}*\n\n`;
     md += `> ${msg.content.replace(/\n/g, '\n> ')}\n`;
     if (msg.sources && msg.sources.length > 0) {
       md += `\n**Citations:**\n`;
@@ -73,7 +73,11 @@ const exportAsPDF = (messages: Message[], title: string) => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(120);
-    doc.text(`${new Date(msg.createdAt).toLocaleString()}`, 40, y);
+    doc.text(
+      `${new Date(msg.createdAt || Date.now()).toLocaleString()}`,
+      40,
+      y,
+    );
     y += 6;
     doc.setTextColor(30);
     doc.setFontSize(12);
@@ -137,7 +141,7 @@ const Navbar = ({
       setTitle(newTitle);
       const newTimeAgo = formatTimeDifference(
         new Date(),
-        messages[0].createdAt,
+        messages[0].createdAt || new Date(),
       );
       setTimeAgo(newTimeAgo);
     }
@@ -148,7 +152,7 @@ const Navbar = ({
       if (messages.length > 0) {
         const newTimeAgo = formatTimeDifference(
           new Date(),
-          messages[0].createdAt,
+          messages[0].createdAt || new Date(),
         );
         setTimeAgo(newTimeAgo);
       }
@@ -159,14 +163,14 @@ const Navbar = ({
   }, []);
 
   return (
-    <div className="fixed z-40 top-0 left-0 right-0 px-4 lg:pl-[104px] lg:pr-6 lg:px-8 flex flex-row items-center justify-between w-full py-4 text-sm text-black dark:text-white/70 border-b bg-light-primary dark:bg-dark-primary border-light-100 dark:border-dark-200">
+    <div className="fixed left-0 right-0 top-0 z-40 flex w-full flex-row items-center justify-between border-b border-light-100 bg-light-primary px-4 py-4 text-sm text-black dark:border-dark-200 dark:bg-dark-primary dark:text-white/70 lg:px-8 lg:pl-[104px] lg:pr-6">
       <a
         href="/"
-        className="active:scale-95 transition duration-100 cursor-pointer lg:hidden"
+        className="cursor-pointer transition duration-100 active:scale-95 lg:hidden"
       >
         <Edit size={17} />
       </a>
-      <div className="hidden lg:flex flex-row items-center justify-center space-x-2">
+      <div className="hidden flex-row items-center justify-center space-x-2 lg:flex">
         <Clock size={17} />
         <p className="text-xs">{timeAgo} ago</p>
       </div>
@@ -174,7 +178,7 @@ const Navbar = ({
 
       <div className="flex flex-row items-center space-x-4">
         <Popover className="relative">
-          <PopoverButton className="active:scale-95 transition duration-100 cursor-pointer p-2 rounded-full hover:bg-light-secondary dark:hover:bg-dark-secondary">
+          <PopoverButton className="cursor-pointer rounded-full p-2 transition duration-100 hover:bg-light-secondary active:scale-95 dark:hover:bg-dark-secondary">
             <Share size={17} />
           </PopoverButton>
           <Transition
@@ -186,17 +190,17 @@ const Navbar = ({
             leaveFrom="opacity-100 translate-y-0"
             leaveTo="opacity-0 translate-y-1"
           >
-            <PopoverPanel className="absolute right-0 mt-2 w-64 rounded-xl shadow-xl bg-light-primary dark:bg-dark-primary border border-light-200 dark:border-dark-200 z-50">
-              <div className="flex flex-col py-3 px-3 gap-2">
+            <PopoverPanel className="absolute right-0 z-50 mt-2 w-64 rounded-xl border border-light-200 bg-light-primary shadow-xl dark:border-dark-200 dark:bg-dark-primary">
+              <div className="flex flex-col gap-2 px-3 py-3">
                 <button
-                  className="flex items-center gap-2 px-4 py-2 text-left hover:bg-light-secondary dark:hover:bg-dark-secondary transition-colors text-black dark:text-white rounded-lg font-medium"
+                  className="flex items-center gap-2 rounded-lg px-4 py-2 text-left font-medium text-black transition-colors hover:bg-light-secondary dark:text-white dark:hover:bg-dark-secondary"
                   onClick={() => exportAsMarkdown(messages, title || '')}
                 >
                   <FileText size={17} className="text-[#24A0ED]" />
                   Export as Markdown
                 </button>
                 <button
-                  className="flex items-center gap-2 px-4 py-2 text-left hover:bg-light-secondary dark:hover:bg-dark-secondary transition-colors text-black dark:text-white rounded-lg font-medium"
+                  className="flex items-center gap-2 rounded-lg px-4 py-2 text-left font-medium text-black transition-colors hover:bg-light-secondary dark:text-white dark:hover:bg-dark-secondary"
                   onClick={() => exportAsPDF(messages, title || '')}
                 >
                   <FileDown size={17} className="text-[#24A0ED]" />

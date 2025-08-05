@@ -144,7 +144,7 @@ const handleHistorySave = async (
       .values({
         id: message.chatId,
         title: message.content,
-        createdAt: new Date().toString(),
+        createdAt: new Date().toISOString(),
         focusMode: focusMode,
         files: files.map(getFileDetails),
       })

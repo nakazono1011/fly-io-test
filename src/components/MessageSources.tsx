@@ -24,21 +24,21 @@ const MessageSources = ({ sources }: { sources: Document[] }) => {
   };
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+    <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
       {sources.slice(0, 3).map((source, i) => (
         <a
-          className="bg-light-100 hover:bg-light-200 dark:bg-dark-100 dark:hover:bg-dark-200 transition duration-200 rounded-lg p-3 flex flex-col space-y-2 font-medium"
+          className="flex flex-col space-y-2 rounded-lg bg-light-100 p-3 font-medium transition duration-200 hover:bg-light-200 dark:bg-dark-100 dark:hover:bg-dark-200"
           key={i}
           href={source.metadata.url}
           target="_blank"
         >
-          <p className="dark:text-white text-xs overflow-hidden whitespace-nowrap text-ellipsis">
+          <p className="overflow-hidden text-ellipsis whitespace-nowrap text-xs dark:text-white">
             {source.metadata.title}
           </p>
           <div className="flex flex-row items-center justify-between">
             <div className="flex flex-row items-center space-x-1">
               {source.metadata.url === 'File' ? (
-                <div className="bg-dark-200 hover:bg-dark-100 transition duration-200 flex items-center justify-center w-6 h-6 rounded-full">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-dark-200 transition duration-200 hover:bg-dark-100">
                   <File size={12} className="text-white/70" />
                 </div>
               ) : (
@@ -47,15 +47,15 @@ const MessageSources = ({ sources }: { sources: Document[] }) => {
                   width={16}
                   height={16}
                   alt="favicon"
-                  className="rounded-lg h-4 w-4"
+                  className="h-4 w-4 rounded-lg"
                 />
               )}
-              <p className="text-xs text-black/50 dark:text-white/50 overflow-hidden whitespace-nowrap text-ellipsis">
+              <p className="overflow-hidden text-ellipsis whitespace-nowrap text-xs text-black/50 dark:text-white/50">
                 {source.metadata.url.replace(/.+\/\/|www.|\..+/g, '')}
               </p>
             </div>
-            <div className="flex flex-row items-center space-x-1 text-black/50 dark:text-white/50 text-xs">
-              <div className="bg-black/50 dark:bg-white/50 h-[4px] w-[4px] rounded-full" />
+            <div className="flex flex-row items-center space-x-1 text-xs text-black/50 dark:text-white/50">
+              <div className="h-[4px] w-[4px] rounded-full bg-black/50 dark:bg-white/50" />
               <span>{i + 1}</span>
             </div>
           </div>
@@ -64,14 +64,14 @@ const MessageSources = ({ sources }: { sources: Document[] }) => {
       {sources.length > 3 && (
         <button
           onClick={openModal}
-          className="bg-light-100 hover:bg-light-200 dark:bg-dark-100 dark:hover:bg-dark-200 transition duration-200 rounded-lg p-3 flex flex-col space-y-2 font-medium"
+          className="flex flex-col space-y-2 rounded-lg bg-light-100 p-3 font-medium transition duration-200 hover:bg-light-200 dark:bg-dark-100 dark:hover:bg-dark-200"
         >
           <div className="flex flex-row items-center space-x-1">
             {sources.slice(3, 6).map((source, i) => {
               return source.metadata.url === 'File' ? (
                 <div
                   key={i}
-                  className="bg-dark-200 hover:bg-dark-100 transition duration-200 flex items-center justify-center w-6 h-6 rounded-full"
+                  className="flex h-6 w-6 items-center justify-center rounded-full bg-dark-200 transition duration-200 hover:bg-dark-100"
                 >
                   <File size={12} className="text-white/70" />
                 </div>
@@ -82,7 +82,7 @@ const MessageSources = ({ sources }: { sources: Document[] }) => {
                   width={16}
                   height={16}
                   alt="favicon"
-                  className="rounded-lg h-4 w-4"
+                  className="h-4 w-4 rounded-lg"
                 />
               );
             })}
@@ -105,25 +105,25 @@ const MessageSources = ({ sources }: { sources: Document[] }) => {
                 leaveFrom="opacity-100 scale-200"
                 leaveTo="opacity-0 scale-95"
               >
-                <DialogPanel className="w-full max-w-md transform rounded-2xl bg-light-secondary dark:bg-dark-secondary border border-light-200 dark:border-dark-200 p-6 text-left align-middle shadow-xl transition-all">
+                <DialogPanel className="w-full max-w-md transform rounded-2xl border border-light-200 bg-light-secondary p-6 text-left align-middle shadow-xl transition-all dark:border-dark-200 dark:bg-dark-secondary">
                   <DialogTitle className="text-lg font-medium leading-6 dark:text-white">
                     Sources
                   </DialogTitle>
-                  <div className="grid grid-cols-2 gap-2 overflow-auto max-h-[300px] mt-2 pr-2">
+                  <div className="mt-2 grid max-h-[300px] grid-cols-2 gap-2 overflow-auto pr-2">
                     {sources.map((source, i) => (
                       <a
-                        className="bg-light-secondary hover:bg-light-200 dark:bg-dark-secondary dark:hover:bg-dark-200 border border-light-200 dark:border-dark-200 transition duration-200 rounded-lg p-3 flex flex-col space-y-2 font-medium"
+                        className="flex flex-col space-y-2 rounded-lg border border-light-200 bg-light-secondary p-3 font-medium transition duration-200 hover:bg-light-200 dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-200"
                         key={i}
                         href={source.metadata.url}
                         target="_blank"
                       >
-                        <p className="dark:text-white text-xs overflow-hidden whitespace-nowrap text-ellipsis">
+                        <p className="overflow-hidden text-ellipsis whitespace-nowrap text-xs dark:text-white">
                           {source.metadata.title}
                         </p>
                         <div className="flex flex-row items-center justify-between">
                           <div className="flex flex-row items-center space-x-1">
                             {source.metadata.url === 'File' ? (
-                              <div className="bg-dark-200 hover:bg-dark-100 transition duration-200 flex items-center justify-center w-6 h-6 rounded-full">
+                              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-dark-200 transition duration-200 hover:bg-dark-100">
                                 <File size={12} className="text-white/70" />
                               </div>
                             ) : (
@@ -132,18 +132,18 @@ const MessageSources = ({ sources }: { sources: Document[] }) => {
                                 width={16}
                                 height={16}
                                 alt="favicon"
-                                className="rounded-lg h-4 w-4"
+                                className="h-4 w-4 rounded-lg"
                               />
                             )}
-                            <p className="text-xs text-black/50 dark:text-white/50 overflow-hidden whitespace-nowrap text-ellipsis">
+                            <p className="overflow-hidden text-ellipsis whitespace-nowrap text-xs text-black/50 dark:text-white/50">
                               {source.metadata.url.replace(
                                 /.+\/\/|www.|\..+/g,
                                 '',
                               )}
                             </p>
                           </div>
-                          <div className="flex flex-row items-center space-x-1 text-black/50 dark:text-white/50 text-xs">
-                            <div className="bg-black/50 dark:bg-white/50 h-[4px] w-[4px] rounded-full" />
+                          <div className="flex flex-row items-center space-x-1 text-xs text-black/50 dark:text-white/50">
+                            <div className="h-[4px] w-[4px] rounded-full bg-black/50 dark:bg-white/50" />
                             <span>{i + 1}</span>
                           </div>
                         </div>

@@ -1,15 +1,12 @@
-import { sql } from 'drizzle-orm';
-import { text, integer, sqliteTable } from 'drizzle-orm/sqlite-core';
+import { text, serial, pgTable, json, timestamp } from 'drizzle-orm/pg-core';
 
-export const messages = sqliteTable('messages', {
-  id: integer('id').primaryKey(),
+export const messages = pgTable('messages', {
+  id: serial('id').primaryKey(),
   content: text('content').notNull(),
   chatId: text('chatId').notNull(),
   messageId: text('messageId').notNull(),
   role: text('type', { enum: ['assistant', 'user'] }),
-  metadata: text('metadata', {
-    mode: 'json',
-  }),
+  metadata: json('metadata'),
 });
 
 interface File {
@@ -17,12 +14,12 @@ interface File {
   fileId: string;
 }
 
-export const chats = sqliteTable('chats', {
+export const chats = pgTable('chats', {
   id: text('id').primaryKey(),
   title: text('title').notNull(),
-  createdAt: text('createdAt').notNull(),
+  createdAt: timestamp('createdAt', { mode: 'string' }).notNull(),
   focusMode: text('focusMode').notNull(),
-  files: text('files', { mode: 'json' })
+  files: json('files')
     .$type<File[]>()
-    .default(sql`'[]'`),
+    .default([]),
 });

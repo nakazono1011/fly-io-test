@@ -16,6 +16,10 @@ import {
   youtubeSearchResponsePrompt,
   youtubeSearchRetrieverPrompt,
 } from './youtubeSearch';
+import {
+  careerConsultingResponsePrompt,
+  careerConsultingRetrieverPrompt,
+} from './careerConsulting';
 
 export default {
   webSearchResponsePrompt,
@@ -29,4 +33,6 @@ export default {
   writingAssistantPrompt,
   youtubeSearchResponsePrompt,
   youtubeSearchRetrieverPrompt,
+  careerConsultingResponsePrompt,
+  careerConsultingRetrieverPrompt,
 };

@@ -13,12 +13,19 @@ import { Settings } from 'lucide-react';
 import Link from 'next/link';
 import NextError from 'next/error';
 
+export type MessageMetadata = {
+  createdAt?: Date;
+  suggestions?: string[];
+  sources?: Document[];
+};
+
 export type Message = {
   messageId: string;
   chatId: string;
-  createdAt: Date;
   content: string;
   role: 'user' | 'assistant';
+  metadata?: MessageMetadata | string;
+  createdAt?: Date;
   suggestions?: string[];
   sources?: Document[];
 };
@@ -231,16 +238,39 @@ const loadMessages = async (
 
   const data = await res.json();
 
-  const messages = data.messages.map((msg: any) => {
+  const messages = data.messages.map((msg: any): Message => {
+    let metadata: MessageMetadata = {};
+
+    try {
+      // metadataが文字列の場合のみJSON.parseを実行
+      if (typeof msg.metadata === 'string') {
+        metadata = JSON.parse(msg.metadata);
+      } else if (msg.metadata && typeof msg.metadata === 'object') {
+        // 既にオブジェクトの場合はそのまま使用
+        metadata = msg.metadata;
+      }
+    } catch (error) {
+      console.warn(
+        'Failed to parse metadata for message:',
+        msg.messageId,
+        error,
+      );
+      metadata = {};
+    }
+
     return {
-      ...msg,
-      ...JSON.parse(msg.metadata),
+      messageId: msg.messageId,
+      chatId: msg.chatId,
+      content: msg.content,
+      role: msg.role,
+      metadata: msg.metadata,
+      ...metadata,
     };
-  }) as Message[];
+  });
 
   setMessages(messages);
 
-  const history = messages.map((msg) => {
+  const history = messages.map((msg: Message) => {
     return [msg.role, msg.content];
   }) as [string, string][];
 
@@ -573,13 +603,13 @@ const ChatWindow = ({ id }: { id?: string }) => {
   if (hasError) {
     return (
       <div className="relative">
-        <div className="absolute w-full flex flex-row items-center justify-end mr-5 mt-5">
+        <div className="absolute mr-5 mt-5 flex w-full flex-row items-center justify-end">
           <Link href="/settings">
             <Settings className="cursor-pointer lg:hidden" />
           </Link>
         </div>
-        <div className="flex flex-col items-center justify-center min-h-screen">
-          <p className="dark:text-white/70 text-black/70 text-sm">
+        <div className="flex min-h-screen flex-col items-center justify-center">
+          <p className="text-sm text-black/70 dark:text-white/70">
             Failed to connect to the server. Please try again later.
           </p>
         </div>
@@ -623,10 +653,10 @@ const ChatWindow = ({ id }: { id?: string }) => {
       </div>
     )
   ) : (
-    <div className="flex flex-row items-center justify-center min-h-screen">
+    <div className="flex min-h-screen flex-row items-center justify-center">
       <svg
         aria-hidden="true"
-        className="w-8 h-8 text-light-200 fill-light-secondary dark:text-[#202020] animate-spin dark:fill-[#ffffff3b]"
+        className="h-8 w-8 animate-spin fill-light-secondary text-light-200 dark:fill-[#ffffff3b] dark:text-[#202020]"
         viewBox="0 0 100 101"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

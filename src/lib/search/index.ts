@@ -4,8 +4,8 @@ import prompts from '../prompts';
 export const searchHandlers: Record<string, MetaSearchAgent> = {
   webSearch: new MetaSearchAgent({
     activeEngines: [],
-    queryGeneratorPrompt: prompts.webSearchRetrieverPrompt,
-    responsePrompt: prompts.webSearchResponsePrompt,
+    queryGeneratorPrompt: prompts.careerConsultingRetrieverPrompt,
+    responsePrompt: prompts.careerConsultingResponsePrompt,
     rerank: true,
     rerankThreshold: 0.3,
     searchWeb: true,
