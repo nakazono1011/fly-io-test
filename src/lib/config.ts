@@ -56,12 +56,68 @@ type RecursivePartial<T> = {
   [P in keyof T]?: RecursivePartial<T[P]>;
 };
 
+const getConfigFromEnvVars = (): Config => {
+  return {
+    GENERAL: {
+      SIMILARITY_MEASURE: process.env.SIMILARITY_MEASURE || 'cosine',
+      KEEP_ALIVE: process.env.KEEP_ALIVE || '5m',
+    },
+    MODELS: {
+      OPENAI: {
+        API_KEY: process.env.OPENAI_API_KEY || '',
+      },
+      GROQ: {
+        API_KEY: process.env.GROQ_API_KEY || '',
+      },
+      ANTHROPIC: {
+        API_KEY: process.env.ANTHROPIC_API_KEY || '',
+      },
+      GEMINI: {
+        API_KEY: process.env.GEMINI_API_KEY || '',
+      },
+      OLLAMA: {
+        API_URL: process.env.OLLAMA_API_URL || '',
+      },
+      DEEPSEEK: {
+        API_KEY: process.env.DEEPSEEK_API_KEY || '',
+      },
+      AIMLAPI: {
+        API_KEY: process.env.AIMLAPI_API_KEY || '',
+      },
+      LM_STUDIO: {
+        API_URL: process.env.LM_STUDIO_API_URL || '',
+      },
+      CUSTOM_OPENAI: {
+        API_URL: process.env.CUSTOM_OPENAI_API_URL || '',
+        API_KEY: process.env.CUSTOM_OPENAI_API_KEY || '',
+        MODEL_NAME: process.env.CUSTOM_OPENAI_MODEL_NAME || '',
+      },
+    },
+    API_ENDPOINTS: {
+      SEARXNG: process.env.SEARXNG_API_URL || '',
+    },
+  };
+};
+
 const loadConfig = () => {
   // Server-side only
   if (typeof window === 'undefined') {
-    return toml.parse(
-      fs.readFileSync(path.join(process.cwd(), `${configFileName}`), 'utf-8'),
-    ) as any as Config;
+    try {
+      const configPath = path.join(process.cwd(), `${configFileName}`);
+      if (fs.existsSync(configPath)) {
+        return toml.parse(
+          fs.readFileSync(configPath, 'utf-8'),
+        ) as any as Config;
+      }
+    } catch (error) {
+      console.warn(
+        'Config file not found, falling back to environment variables:',
+        error,
+      );
+    }
+
+    // Fallback to environment variables
+    return getConfigFromEnvVars();
   }
 
   // Client-side fallback - settings will be loaded via API
